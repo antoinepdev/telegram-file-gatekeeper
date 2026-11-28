@@ -13,6 +13,11 @@ export const ENV = {
 	REQUIREMENT_KEYBOARD_PROMPT: env.REQUIREMENT_KEYBOARD_PROMPT,
 }
 
+if (!ENV.REQUIREMENT_ID_1) throw new Error('Missing REQUIREMENT_ID_1')
+if (!ENV.REQUIREMENT_ID_2) throw new Error('Missing REQUIREMENT_ID_2')
+if (!ENV.REQUIREMENT_TARGET_1) throw new Error('Missing .REQUIREMENT_TARGET_1')
+if (!ENV.REQUIREMENT_TARGET_2) throw new Error('Missing .REQUIREMENT_TARGET_2')
+
 export const ERROR = {
 	TELEGRAM: {
 		INVALID_LINK: 'Invalid link',
@@ -26,13 +31,13 @@ export const CALLBACK_DATA = {
 
 export const REQUIREMENTS: IRequirement[] = [
 	{
-		id: ENV.REQUIREMENT_ID_1!,
-		type: ENV.REQUIREMENT_ID_1 && ENV.REQUIREMENT_TARGET_1 ? 'telegram_channel' : undefined,
-		target: ENV.REQUIREMENT_TARGET_1!,
+		id: ENV.REQUIREMENT_ID_1,
+		type: 'telegram_channel',
+		target: ENV.REQUIREMENT_TARGET_1,
 	},
 	{
-		id: ENV.REQUIREMENT_ID_2!,
-		type: ENV.REQUIREMENT_ID_2 && ENV.REQUIREMENT_TARGET_2 ? 'telegram_channel' : undefined,
-		target: ENV.REQUIREMENT_TARGET_2!,
+		id: ENV.REQUIREMENT_ID_2,
+		type: 'telegram_channel',
+		target: ENV.REQUIREMENT_TARGET_2,
 	},
 ]
