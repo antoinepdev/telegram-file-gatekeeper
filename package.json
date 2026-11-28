@@ -12,7 +12,8 @@
   },
   "scripts": {
     "prod": "node --env-file .env ./src/bot.ts",
-    "dev": "node --watch --env-file .dev.env ./src/bot.ts"
+    "dev": "node --watch --env-file .dev.env ./src/bot.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "node-telegram-bot-api": "^2.0.0-alpha.2"
