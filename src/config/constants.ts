@@ -15,8 +15,8 @@ export const ENV = {
 
 if (!ENV.REQUIREMENT_ID_1) throw new Error('Missing REQUIREMENT_ID_1')
 if (!ENV.REQUIREMENT_ID_2) throw new Error('Missing REQUIREMENT_ID_2')
-if (!ENV.REQUIREMENT_TARGET_1) throw new Error('Missing .REQUIREMENT_TARGET_1')
-if (!ENV.REQUIREMENT_TARGET_2) throw new Error('Missing .REQUIREMENT_TARGET_2')
+if (!ENV.REQUIREMENT_TARGET_1) throw new Error('Missing REQUIREMENT_TARGET_1')
+if (!ENV.REQUIREMENT_TARGET_2) throw new Error('Missing REQUIREMENT_TARGET_2')
 
 export const ERROR = {
 	TELEGRAM: {
