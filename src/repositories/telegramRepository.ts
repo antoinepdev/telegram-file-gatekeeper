@@ -1,7 +1,7 @@
 import { type ChatMember, type Context, InlineKeyboardBuilder } from 'node-telegram-bot-api'
 import { bot } from '../bot.ts'
 import { CALLBACK_DATA, ENV } from '../config/constants.ts'
-import type { IRequirement } from '../entities/Requirement.ts'
+import type { Requirement } from '../entities/Requirement.ts'
 
 async function copyMessage(toChatId: number, fromChatId: number | string, message_id: number) {
 	await bot.api.copyMessage({ chat_id: toChatId, from_chat_id: fromChatId, message_id })
@@ -20,7 +20,7 @@ async function getChatMember(userId: number, chatId: number | string): Promise<C
 	return chatMember
 }
 
-async function sendRequirementsKeyboard(chatId: number, requirements: IRequirement[], fileId: number) {
+async function sendRequirementsKeyboard(chatId: number, requirements: Requirement[], fileId: number) {
 	const urls = requirements.map((req) => req.target)
 	const inlineKeyboard = new InlineKeyboardBuilder()
 	urls.forEach((urls, index) => inlineKeyboard.row().url(`Channel ${index + 1}`, urls))

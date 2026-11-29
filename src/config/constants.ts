@@ -1,4 +1,4 @@
-import type { IRequirement } from '../entities/Requirement.ts'
+import type { Requirement } from '../entities/Requirement.ts'
 
 const env = process.env
 
@@ -29,7 +29,7 @@ export const CALLBACK_DATA = {
 	REQUIREMENT_KEYBOARD_CHECK: 'REQUIREMENT_KEYBOARD_CHECK',
 }
 
-export const REQUIREMENTS: IRequirement[] = [
+export const REQUIREMENTS: Requirement[] = [
 	{
 		id: ENV.REQUIREMENT_ID_1,
 		type: 'telegram_channel',

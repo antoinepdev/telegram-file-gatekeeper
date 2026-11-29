@@ -1,5 +1,5 @@
 import { REQUIREMENTS } from '../config/constants.ts'
-import type { ICheckedRequirement, IRequirement } from '../entities/Requirement.ts'
+import type { ICheckedRequirement, Requirement } from '../entities/Requirement.ts'
 import { telegramRepository } from '../repositories/telegramRepository.ts'
 
 async function getDissatisfiedRequirements(userId: number): Promise<ICheckedRequirement[] | null> {
@@ -21,7 +21,7 @@ async function checkRequeriments(userId: number): Promise<ICheckedRequirement[]>
 	return checkedRequirementsArray
 }
 
-async function validateTelegramRequirement(userId: number, requirement: IRequirement): Promise<ICheckedRequirement> {
+async function validateTelegramRequirement(userId: number, requirement: Requirement): Promise<ICheckedRequirement> {
 	const chatMember = telegramRepository.getChatMember(userId, requirement.id)
 	const checkedRequirement: ICheckedRequirement = { ...requirement, isSatisfied: true }
 	if ((await chatMember).status === 'left') {
@@ -30,7 +30,7 @@ async function validateTelegramRequirement(userId: number, requirement: IRequire
 	return checkedRequirement
 }
 
-async function sendDissatisfiedRequirementsKeyboard(userId: number, dissatisfiedRequirements: IRequirement[], fileId: number) {
+async function sendDissatisfiedRequirementsKeyboard(userId: number, dissatisfiedRequirements: Requirement[], fileId: number) {
 	await telegramRepository.sendRequirementsKeyboard(userId, dissatisfiedRequirements, fileId)
 }
 
