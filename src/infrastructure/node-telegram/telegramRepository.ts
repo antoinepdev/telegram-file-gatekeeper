@@ -1,6 +1,6 @@
-import { ENV } from '../../config/constants.ts'
 import type { JoinChannelRequirement } from '../../entities/Requirement.ts'
 import type { TelegramRepository } from '../../ports/TelegramRepository.ts'
+import { ENV } from '../env.ts'
 import { bot } from './client.ts'
 import { buildRequirementKeyboard } from './utils/buildRequirementKeyboard.ts'
 
@@ -38,7 +38,11 @@ export class NodeTelegramRepository implements TelegramRepository {
 	}): Promise<void> {
 		const requirementKeyboard = buildRequirementKeyboard({ requirements, messageId })
 
-		await bot.api.sendMessage({ chat_id: chatId, text: ENV.REQUIREMENT_KEYBOARD_PROMPT!, reply_markup: requirementKeyboard })
+		await bot.api.sendMessage({
+			chat_id: chatId,
+			text: ENV.telegram.requirementKeyboardPrompt,
+			reply_markup: requirementKeyboard,
+		})
 	}
 
 	async sendMessage({ chatId, text }: { chatId: number; text: string }) {

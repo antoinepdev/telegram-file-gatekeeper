@@ -1,4 +1,5 @@
-import { ENV, REQUIREMENTS } from './config/constants.ts'
+import { REQUIREMENTS } from './config/constants.ts'
+import { ENV } from './infrastructure/env.ts'
 import { bot, runTgBot } from './infrastructure/node-telegram/client.ts'
 import { listenStartCommand } from './infrastructure/node-telegram/commands/start.ts'
 import { handleBotError } from './infrastructure/node-telegram/errorHandler.ts'
@@ -13,6 +14,8 @@ import { GetDissatisfiedRequirementsUseCase } from './use-cases/requirements/get
 import { HandleRequirementKeyboardUseCase } from './use-cases/requirements/handleRequirementKeyboard.ts'
 import { SendRequirementKeyboardUseCase } from './use-cases/requirements/sendRequirementKeyboard.ts'
 
+const { storageGroupId, botUrl } = ENV.telegram
+
 const nodeTelegramRepository = new NodeTelegramRepository()
 const getDissatisfiedRequirements = new GetDissatisfiedRequirementsUseCase({
 	requirements: REQUIREMENTS,
@@ -24,19 +27,19 @@ const handleFileRequest = new HandleFileRequestUseCase({
 	getDissatisfiedRequirements,
 	sendRequirementKeyboard,
 	sendFile,
-	storageGroupId: ENV.PRIVATE_GROUP_ID,
+	storageGroupId,
 })
 
 const deleteRequirementKeyboard = new DeleteRequirementKeyboardUseCase(nodeTelegramRepository)
 const handleRequirementKeyboard = new HandleRequirementKeyboardUseCase({ deleteRequirementKeyboard, handleFileRequest })
 const sendFileLink = new SendFileLinkUseCase({
 	telegramRepository: nodeTelegramRepository,
-	storageGroupId: ENV.PRIVATE_GROUP_ID,
-	botUrl: ENV.BOT_URL,
+	storageGroupId,
+	botUrl,
 })
 
 await listenStorageGroup({
-	storageGroupId: ENV.PRIVATE_GROUP_ID,
+	storageGroupId,
 	onFile: (fileMessageId) => sendFileLink.execute(fileMessageId),
 })
 await listenStartCommand(({ userId, messageId }) => handleFileRequest.execute({ userId, messageId }))
