@@ -14,13 +14,6 @@ export const ENV = {
 if (!ENV.REQUIREMENT_ID_1) throw new Error('Missing REQUIREMENT_ID_1')
 if (!ENV.REQUIREMENT_TARGET_1) throw new Error('Missing REQUIREMENT_TARGET_1')
 
-export const ERROR = {
-	TELEGRAM: {
-		INVALID_LINK: 'Invalid link',
-		USER_BLOCKS_BOT: 'bot was blocked by the user',
-	},
-}
-
 const requirement1 = new JoinChannelRequirement({
 	channelId: Number(ENV.REQUIREMENT_ID_1),
 	channelUrl: ENV.REQUIREMENT_TARGET_1,
