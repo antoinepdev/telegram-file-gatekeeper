@@ -25,6 +25,7 @@ export async function listenRequirementKeyboard(requirementKeyboardHandler: Requ
 		const keyboardMessageId = ctx.callbackQuery.message?.message_id
 		if (!keyboardMessageId) return
 
+		await ctx.answerCallbackQuery({ text: 'Checking requirements…' })
 		await requirementKeyboardHandler({ keyboardMessageId, userId, messageId })
 	})
 }
