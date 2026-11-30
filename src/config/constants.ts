@@ -4,7 +4,7 @@ const env = process.env
 
 export const ENV = {
 	BOT_TOKEN: env.BOT_TOKEN,
-	BOT_URL: env.BOT_URL,
+	BOT_URL: String(env.BOT_URL),
 	PRIVATE_GROUP_ID: Number(env.PRIVATE_GROUP_ID),
 	REQUIREMENT_ID_1: env.REQUIREMENT_ID_1,
 	REQUIREMENT_TARGET_1: env.REQUIREMENT_TARGET_1,

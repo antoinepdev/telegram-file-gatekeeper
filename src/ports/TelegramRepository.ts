@@ -13,4 +13,5 @@ export interface TelegramRepository {
 		requirements: JoinChannelRequirement[]
 		messageId: number
 	}): Promise<void>
+	sendMessage({ chatId, text }: { chatId: number; text: string }): Promise<void>
 }

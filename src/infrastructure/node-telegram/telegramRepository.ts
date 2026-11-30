@@ -40,4 +40,8 @@ export class NodeTelegramRepository implements TelegramRepository {
 
 		await bot.api.sendMessage({ chat_id: chatId, text: ENV.REQUIREMENT_KEYBOARD_PROMPT!, reply_markup: requirementKeyboard })
 	}
+
+	async sendMessage({ chatId, text }: { chatId: number; text: string }) {
+		await bot.api.sendMessage({ chat_id: chatId, text })
+	}
 }
