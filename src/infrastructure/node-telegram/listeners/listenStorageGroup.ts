@@ -1,4 +1,4 @@
-import { bot } from '../client'
+import { bot } from '../client.ts'
 
 type FileHandler = (fileMessageId: number) => Promise<void>
 
