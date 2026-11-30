@@ -1,0 +1,2 @@
+export const REQUIREMENT_KEYBOARD_BASE_CALLBACK_ID = 'REQUIREMENT_KEYBOARD_CHECK'
+export const USER_BLOCKS_BOT_ERROR_MESSAGE = 'bot was blocked by the user'
