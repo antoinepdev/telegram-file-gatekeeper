@@ -4,10 +4,10 @@ import { REQUIREMENT_KEYBOARD_BASE_CALLBACK_ID } from './constants.ts'
 
 interface Props {
 	requirements: JoinChannelRequirement[]
-	messageId: number
+	fileMessageId: number
 }
 
-export function buildRequirementKeyboard({ requirements, messageId }: Props): InlineKeyboardMarkup {
+export function buildRequirementKeyboard({ requirements, fileMessageId }: Props): InlineKeyboardMarkup {
 	const urls = requirements.map((requirement) => requirement.channelUrl)
 	const inlineKeyboard = new InlineKeyboardBuilder()
 
@@ -15,7 +15,7 @@ export function buildRequirementKeyboard({ requirements, messageId }: Props): In
 		inlineKeyboard.row().url(`Channel ${index + 1}`, url)
 	})
 
-	inlineKeyboard.row().text('✨ Check', `${REQUIREMENT_KEYBOARD_BASE_CALLBACK_ID}${messageId}`)
+	inlineKeyboard.row().text('✨ Check', `${REQUIREMENT_KEYBOARD_BASE_CALLBACK_ID}${fileMessageId}`)
 
 	return inlineKeyboard.build()
 }

@@ -7,7 +7,7 @@ export class SendRequirementKeyboardUseCase {
 		this.#telegramRepository = telegramRepository
 	}
 
-	async execute({ chatId, requirements, messageId }: Parameters<TelegramRepository['sendRequirementsKeyboard']>[0]) {
-		await this.#telegramRepository.sendRequirementsKeyboard({ chatId, requirements, messageId })
+	async execute({ chatId, requirements, fileMessageId }: Parameters<TelegramRepository['sendRequirementsKeyboard']>[0]) {
+		await this.#telegramRepository.sendRequirementsKeyboard({ chatId, requirements, fileMessageId })
 	}
 }

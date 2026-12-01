@@ -7,7 +7,15 @@ export class SendFileUseCase {
 		this.#telegramRepository = telegramRepository
 	}
 
-	async execute({ toChatId, storageGroupId, messageId }: { toChatId: number; storageGroupId: number; messageId: number }) {
-		await this.#telegramRepository.copyMessage({ toChatId, fromChatId: storageGroupId, messageId })
+	async execute({
+		toChatId,
+		storageGroupId,
+		fileMessageId,
+	}: {
+		toChatId: number
+		storageGroupId: number
+		fileMessageId: number
+	}) {
+		await this.#telegramRepository.copyMessage({ toChatId, fromChatId: storageGroupId, messageId: fileMessageId })
 	}
 }

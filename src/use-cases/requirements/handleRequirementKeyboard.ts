@@ -15,8 +15,16 @@ export class HandleRequirementKeyboardUseCase {
 		this.#handleFileRequest = handleFileRequest
 	}
 
-	async execute({ keyboardMessageId, userId, messageId }: { keyboardMessageId: number; userId: number; messageId: number }) {
+	async execute({
+		keyboardMessageId,
+		userId,
+		fileMessageId,
+	}: {
+		keyboardMessageId: number
+		userId: number
+		fileMessageId: number
+	}) {
 		await this.#deleteRequirementKeyboard.execute({ chatId: userId, keyboardMessageId })
-		await this.#handleFileRequest.execute({ userId, messageId })
+		await this.#handleFileRequest.execute({ userId, fileMessageId })
 	}
 }

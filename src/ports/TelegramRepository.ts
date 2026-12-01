@@ -7,11 +7,11 @@ export interface TelegramRepository {
 	sendRequirementsKeyboard({
 		chatId,
 		requirements,
-		messageId,
+		fileMessageId,
 	}: {
 		chatId: number
 		requirements: JoinChannelRequirement[]
-		messageId: number
+		fileMessageId: number
 	}): Promise<void>
 	sendMessage({ chatId, text }: { chatId: number; text: string }): Promise<void>
 }

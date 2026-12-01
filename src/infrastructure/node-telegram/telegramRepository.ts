@@ -30,13 +30,13 @@ export class NodeTelegramRepository implements TelegramRepository {
 	async sendRequirementsKeyboard({
 		chatId,
 		requirements,
-		messageId,
+		fileMessageId,
 	}: {
 		chatId: number
 		requirements: JoinChannelRequirement[]
-		messageId: number
+		fileMessageId: number
 	}): Promise<void> {
-		const requirementKeyboard = buildRequirementKeyboard({ requirements, messageId })
+		const requirementKeyboard = buildRequirementKeyboard({ requirements, fileMessageId })
 
 		await bot.api.sendMessage({
 			chat_id: chatId,

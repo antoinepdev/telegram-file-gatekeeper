@@ -42,9 +42,9 @@ await listenStorageGroup({
 	storageGroupId,
 	onFile: (fileMessageId) => sendFileLink.execute(fileMessageId),
 })
-await listenStartCommand(({ userId, messageId }) => handleFileRequest.execute({ userId, messageId }))
-await listenRequirementKeyboard(({ keyboardMessageId, userId, messageId }) =>
-	handleRequirementKeyboard.execute({ keyboardMessageId, userId, messageId }),
+await listenStartCommand(({ userId, fileMessageId }) => handleFileRequest.execute({ userId, fileMessageId }))
+await listenRequirementKeyboard(({ keyboardMessageId, userId, fileMessageId }) =>
+	handleRequirementKeyboard.execute({ keyboardMessageId, userId, fileMessageId }),
 )
 
 bot.catch(handleBotError)

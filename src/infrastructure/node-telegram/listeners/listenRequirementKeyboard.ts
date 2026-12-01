@@ -4,11 +4,11 @@ import { REQUIREMENT_KEYBOARD_BASE_CALLBACK_ID } from '../utils/constants.ts'
 type RequirementKeyboardHandler = ({
 	keyboardMessageId,
 	userId,
-	messageId,
+	fileMessageId,
 }: {
 	keyboardMessageId: number
 	userId: number
-	messageId: number
+	fileMessageId: number
 }) => Promise<void>
 
 export async function listenRequirementKeyboard(requirementKeyboardHandler: RequirementKeyboardHandler) {
@@ -16,8 +16,8 @@ export async function listenRequirementKeyboard(requirementKeyboardHandler: Requ
 		const requirementKeyboardId = ctx.callbackQuery?.data
 		if (!requirementKeyboardId) return
 		if (!requirementKeyboardId.startsWith(REQUIREMENT_KEYBOARD_BASE_CALLBACK_ID)) return
-		const messageId = Number(requirementKeyboardId.split(REQUIREMENT_KEYBOARD_BASE_CALLBACK_ID)[1])
-		if (Number.isNaN(messageId) || messageId <= 0) return
+		const fileMessageId = Number(requirementKeyboardId.split(REQUIREMENT_KEYBOARD_BASE_CALLBACK_ID)[1])
+		if (Number.isNaN(fileMessageId) || fileMessageId <= 0) return
 
 		const userId = ctx.from?.id
 		if (!userId) return
@@ -26,6 +26,6 @@ export async function listenRequirementKeyboard(requirementKeyboardHandler: Requ
 		if (!keyboardMessageId) return
 
 		await ctx.answerCallbackQuery({ text: 'Checking requirements…' })
-		await requirementKeyboardHandler({ keyboardMessageId, userId, messageId })
+		await requirementKeyboardHandler({ keyboardMessageId, userId, fileMessageId })
 	})
 }

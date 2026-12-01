@@ -1,7 +1,7 @@
 import { InvalidFileLinkError } from '../../../use-cases/errors.ts'
 import { bot } from '../client.ts'
 
-type FileRequestHandler = ({ userId, messageId }: { userId: number; messageId: number }) => Promise<void>
+type FileRequestHandler = ({ userId, fileMessageId }: { userId: number; fileMessageId: number }) => Promise<void>
 
 export async function listenStartCommand(fileRequestHandler: FileRequestHandler) {
 	bot.command('start', async (ctx) => {
@@ -13,6 +13,6 @@ export async function listenStartCommand(fileRequestHandler: FileRequestHandler)
 		const fileMessageId = Number(ctx.match)
 		if (Number.isNaN(fileMessageId) || fileMessageId <= 0) throw new InvalidFileLinkError()
 
-		await fileRequestHandler({ userId, messageId: fileMessageId })
+		await fileRequestHandler({ userId, fileMessageId })
 	})
 }
