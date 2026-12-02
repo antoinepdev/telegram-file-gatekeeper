@@ -8,6 +8,9 @@ const envSchema = z
 		BOT_URL: required('BOT_URL').startsWith('https://t.me/', 'BOT_URL must start with https://t.me/'),
 		STORAGE_GROUP_ID: z.coerce.number().int().negative(),
 		REQUIREMENT_KEYBOARD_PROMPT: required('REQUIREMENT_KEYBOARD_PROMPT'),
+		TG_API_ID: z.coerce.number().int().positive(),
+		TG_API_HASH: required('TG_API_HASH'),
+		TG_SESSION: required('TG_SESSION'),
 	})
 	.transform((env) => ({
 		telegram: {
@@ -15,6 +18,9 @@ const envSchema = z
 			botUrl: env.BOT_URL,
 			storageGroupId: env.STORAGE_GROUP_ID,
 			requirementKeyboardPrompt: env.REQUIREMENT_KEYBOARD_PROMPT,
+			tgApiId: env.TG_API_ID,
+			tgApiHash: env.TG_API_HASH,
+			tgSession: env.TG_SESSION,
 		},
 	}))
 
