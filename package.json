@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "node-telegram-bot-api": "^2.0.0-alpha.2",
+    "teleproto": "^1.234.0",
     "zod": "^4.6.7"
   }
 }
