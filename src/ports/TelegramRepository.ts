@@ -1,4 +1,4 @@
-import type { JoinChannelRequirement } from '../entities/Requirement.ts'
+import type { Requirement } from '../entities/Requirement.ts'
 
 export interface TelegramRepository {
 	copyMessage({ toChatId, fromChatId, messageId }: { toChatId: number; fromChatId: number; messageId: number }): Promise<void>
@@ -10,7 +10,7 @@ export interface TelegramRepository {
 		fileMessageId,
 	}: {
 		chatId: number
-		requirements: JoinChannelRequirement[]
+		requirements: Requirement[]
 		fileMessageId: number
 	}): Promise<void>
 	sendMessage({ chatId, text }: { chatId: number; text: string }): Promise<void>

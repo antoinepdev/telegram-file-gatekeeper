@@ -1,4 +1,4 @@
-import type { JoinChannelRequirement } from '../../entities/Requirement.ts'
+import type { Requirement } from '../../entities/Requirement.ts'
 import type { TelegramRepository } from '../../ports/TelegramRepository.ts'
 import { ENV } from '../env.ts'
 import { bot } from './client.ts'
@@ -33,7 +33,7 @@ export class NodeTelegramRepository implements TelegramRepository {
 		fileMessageId,
 	}: {
 		chatId: number
-		requirements: JoinChannelRequirement[]
+		requirements: Requirement[]
 		fileMessageId: number
 	}): Promise<void> {
 		const requirementKeyboard = buildRequirementKeyboard({ requirements, fileMessageId })
