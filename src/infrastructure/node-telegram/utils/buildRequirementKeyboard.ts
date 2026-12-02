@@ -1,5 +1,5 @@
 import { InlineKeyboardBuilder, type InlineKeyboardMarkup } from 'node-telegram-bot-api'
-import { JoinChannelRequirement, ReactToMessageRequirement, type Requirement } from '../../../entities/Requirement.ts'
+import { JoinChatRequirement, ReactToMessageRequirement, type Requirement } from '../../../entities/Requirement.ts'
 import { REQUIREMENT_KEYBOARD_BASE_CALLBACK_ID } from './constants.ts'
 
 interface Props {
@@ -9,11 +9,11 @@ interface Props {
 
 export function buildRequirementKeyboard({ requirements, fileMessageId }: Props): InlineKeyboardMarkup {
 	const inlineKeyboard = new InlineKeyboardBuilder()
-	const joinChannelRequirements = requirements.filter((requirement) => requirement instanceof JoinChannelRequirement)
+	const joinChatRequirements = requirements.filter((requirement) => requirement instanceof JoinChatRequirement)
 	const reactToMessageRequirements = requirements.filter((requirement) => requirement instanceof ReactToMessageRequirement)
 
-	if (joinChannelRequirements.length > 0) {
-		const urls = joinChannelRequirements.map((r) => r.channelUrl)
+	if (joinChatRequirements.length > 0) {
+		const urls = joinChatRequirements.map((r) => r.chatUrl)
 		urls.forEach((url, index) => {
 			inlineKeyboard.row().url(`Join to Channel ${index + 1}`, url)
 		})

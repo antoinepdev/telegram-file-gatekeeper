@@ -1,4 +1,4 @@
-import { JoinChannelRequirement, ReactToMessageRequirement, type Requirement } from '../../entities/Requirement.ts'
+import { JoinChatRequirement, ReactToMessageRequirement, type Requirement } from '../../entities/Requirement.ts'
 import type { ReactionRepository } from '../../ports/ReactionRepository.ts'
 import type { TelegramRepository } from '../../ports/TelegramRepository.ts'
 
@@ -23,8 +23,8 @@ export class GetDissatisfiedRequirementsUseCase {
 		const dissatisfiedRequirements: Requirement[] = []
 
 		for (const requirement of this.#requirements) {
-			if (requirement instanceof JoinChannelRequirement) {
-				const isChatMember = await this.#telegramRepository.isChatMember({ userId, chatId: requirement.channelId })
+			if (requirement instanceof JoinChatRequirement) {
+				const isChatMember = await this.#telegramRepository.isChatMember({ userId, chatId: requirement.chatId })
 				if (!isChatMember) dissatisfiedRequirements.push(requirement)
 			} else if (requirement instanceof ReactToMessageRequirement) {
 				const reactionUserIds = await this.#reactionRepository.getMessageReactionUserIds({

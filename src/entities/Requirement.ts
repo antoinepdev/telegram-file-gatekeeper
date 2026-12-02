@@ -1,21 +1,20 @@
 type TelegramUrl = `https://t.me/${string}`
 
-interface JoinChannelProps {
-	channelUrl: string
-	channelId: number
+interface JoinChatProps {
+	chatUrl: string
+	chatId: number
 }
 
-export class JoinChannelRequirement {
-	readonly channelUrl: TelegramUrl
-	readonly channelId: number
+export class JoinChatRequirement {
+	readonly chatUrl: TelegramUrl
+	readonly chatId: number
 
-	constructor({ channelUrl, channelId }: JoinChannelProps) {
-		if (!channelUrl.startsWith('https://t.me/')) throw new Error(`Invalid JoinChannelRequirement channelUrl: ${channelUrl}`)
-		if (!Number.isSafeInteger(channelId) || channelId >= 0)
-			throw new Error(`Invalid JoinChannelRequirement channelId: ${channelId}`)
+	constructor({ chatUrl, chatId }: JoinChatProps) {
+		if (!chatUrl.startsWith('https://t.me/')) throw new Error(`Invalid JoinChatRequirement chatUrl: ${chatUrl}`)
+		if (!Number.isSafeInteger(chatId) || chatId >= 0) throw new Error(`Invalid JoinChatRequirement chatId: ${chatId}`)
 
-		this.channelUrl = channelUrl as TelegramUrl
-		this.channelId = channelId
+		this.chatUrl = chatUrl as TelegramUrl
+		this.chatId = chatId
 	}
 }
 
@@ -42,4 +41,4 @@ export class ReactToMessageRequirement {
 	}
 }
 
-export type Requirement = JoinChannelRequirement | ReactToMessageRequirement
+export type Requirement = JoinChatRequirement | ReactToMessageRequirement
