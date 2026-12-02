@@ -20,7 +20,7 @@ export function buildRequirementKeyboard({ requirements, fileMessageId }: Props)
 	}
 
 	if (reactToMessageRequirements.length > 0) {
-		const urls = reactToMessageRequirements.map((r) => `${r.channelUrl}/${r.messageId}`)
+		const urls = reactToMessageRequirements.map((r) => `${r.groupUrl}/${r.messageId}`)
 		urls.forEach((url) => {
 			inlineKeyboard.row().url('React to Message', url)
 		})

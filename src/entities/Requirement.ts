@@ -20,25 +20,25 @@ export class JoinChannelRequirement {
 }
 
 interface ReactToMessageProps {
-	chatId: number
+	groupId: number
 	messageId: number
-	channelUrl: string
+	groupUrl: string
 }
 
 export class ReactToMessageRequirement {
-	readonly chatId: number
+	readonly groupId: number
 	readonly messageId: number
-	readonly channelUrl: TelegramUrl
+	readonly groupUrl: TelegramUrl
 
-	constructor({ chatId, messageId, channelUrl }: ReactToMessageProps) {
-		if (!channelUrl.startsWith('https://t.me/')) throw new Error(`Invalid JoinChannelRequirement channelUrl: ${channelUrl}`)
-		if (!Number.isSafeInteger(chatId) || chatId >= 0) throw new Error(`Invalid ReactToMessageRequirement chatId: ${chatId}`)
+	constructor({ groupId, messageId, groupUrl }: ReactToMessageProps) {
+		if (!groupUrl.startsWith('https://t.me/')) throw new Error(`Invalid ReactToMessageRequirement groupUrl: ${groupUrl}`)
+		if (!Number.isSafeInteger(groupId) || groupId >= 0) throw new Error(`Invalid ReactToMessageRequirement groupId: ${groupId}`)
 		if (!Number.isSafeInteger(messageId) || messageId <= 0)
 			throw new Error(`Invalid ReactToMessageRequirement messageId: ${messageId}`)
 
-		this.chatId = chatId
+		this.groupId = groupId
 		this.messageId = messageId
-		this.channelUrl = channelUrl as TelegramUrl
+		this.groupUrl = groupUrl as TelegramUrl
 	}
 }
 

@@ -2,8 +2,8 @@ import { JoinChannelRequirement, ReactToMessageRequirement, type Requirement } f
 import requirementsJson from '../requirements.json' with { type: 'json' }
 
 interface RequirementConfig {
-	channelUrl: string
-	chatId: number
+	groupUrl: string
+	groupId: number
 	messageId?: number
 }
 
@@ -11,7 +11,7 @@ const requirements: RequirementConfig[] = requirementsJson
 
 export const REQUIREMENTS: Requirement[] = []
 
-requirements.forEach(({ chatId, channelUrl, messageId }) => {
-	if (messageId) REQUIREMENTS.push(new ReactToMessageRequirement({ chatId, messageId, channelUrl }))
-	else REQUIREMENTS.push(new JoinChannelRequirement({ channelUrl, channelId: chatId }))
+requirements.forEach(({ groupId, groupUrl, messageId }) => {
+	if (messageId) REQUIREMENTS.push(new ReactToMessageRequirement({ groupId, messageId, groupUrl }))
+	else REQUIREMENTS.push(new JoinChannelRequirement({ channelUrl: groupUrl, channelId: groupId }))
 })

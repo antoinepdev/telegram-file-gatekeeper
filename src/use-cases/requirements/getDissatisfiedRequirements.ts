@@ -28,7 +28,7 @@ export class GetDissatisfiedRequirementsUseCase {
 				if (!isChatMember) dissatisfiedRequirements.push(requirement)
 			} else if (requirement instanceof ReactToMessageRequirement) {
 				const reactionUserIds = await this.#reactionRepository.getMessageReactionUserIds({
-					chatId: requirement.chatId,
+					chatId: requirement.groupId,
 					messageId: requirement.messageId,
 				})
 				if (reactionUserIds === undefined) continue
